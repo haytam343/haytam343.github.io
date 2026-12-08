@@ -2,739 +2,418 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio de Haytam El Attar - Étudiant en Master Ingénierie des Réseaux Informatiques et Systèmes Télécoms Intelligents. Télécommunications, 4G, Atoll, Cloud et DevOps.">
-  <title>Haytam El Attar | Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haytam El Attar | Portfolio</title>
+<meta name="description" content="Portfolio de Haytam El Attar, étudiant en Master Télécommunications, Réseaux, Cloud et DevOps.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b1020;
+  --card: #141d32;
+  --card2: #192640;
+  --blue: #55a6ff;
+  --cyan: #38d9d0;
+  --white: #f4f7ff;
+  --muted: #aab7ce;
+  --border: rgba(255,255,255,.1);
+}
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+body {
+  font-family: Arial, sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.7;
+}
+a { color:inherit; text-decoration:none; }
+.container { width:90%; max-width:1100px; margin:auto; }
 
-  <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #111c31;
-      --surface-light: #17243b;
-      --text: #edf3ff;
-      --muted: #a6b3c9;
-      --blue: #55a6ff;
-      --cyan: #38d9d0;
-      --border: rgba(255,255,255,.09);
-    }
+header {
+  position:sticky; top:0; z-index:10;
+  background:rgba(11,16,32,.96);
+  border-bottom:1px solid var(--border);
+}
+nav {
+  min-height:72px; display:flex;
+  align-items:center; justify-content:space-between;
+}
+.logo { font-size:22px; font-weight:bold; color:var(--blue); }
+.nav-links { display:flex; gap:25px; list-style:none; }
+.nav-links a { color:var(--muted); font-size:14px; }
+.nav-links a:hover { color:var(--cyan); }
+.menu { display:none; background:none; color:white; border:0; font-size:27px; }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
+.hero {
+  min-height:570px;
+  display:flex; align-items:center;
+  padding:75px 0;
+}
+.hero-content { max-width:800px; }
+.tag {
+  display:inline-block; color:var(--cyan);
+  background:rgba(56,217,208,.09);
+  border:1px solid rgba(56,217,208,.25);
+  border-radius:30px; padding:7px 15px;
+  font-size:13px; margin-bottom:25px;
+}
+h1 { font-size:clamp(36px,6vw,58px); line-height:1.2; margin-bottom:20px; }
+h1 span { color:var(--blue); }
+.hero p { color:var(--muted); font-size:16px; max-width:700px; }
+.actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:30px; }
+.btn {
+  display:inline-block; padding:12px 22px;
+  border-radius:8px; font-weight:bold; font-size:14px;
+  transition:.25s;
+}
+.primary { background:var(--blue); color:#07111f; }
+.secondary { border:1px solid var(--border); }
+.btn:hover { transform:translateY(-3px); }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
+section { padding:75px 0; scroll-margin-top:75px; }
+.section-title { font-size:30px; margin-bottom:10px; }
+.section-desc { color:var(--muted); margin-bottom:32px; font-size:14px; }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+.about, .card, .contact {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; padding:25px;
+}
+.about { color:var(--muted); }
 
-    .container {
-      width: min(1100px, 90%);
-      margin: auto;
-    }
+.grid {
+  display:grid; grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+.card { transition:.25s; }
+.card:hover { transform:translateY(-4px); border-color:var(--blue); }
+.icon {
+  width:48px; height:48px; border-radius:12px;
+  background:var(--card2); display:flex;
+  align-items:center; justify-content:center;
+  font-size:25px; margin-bottom:15px;
+}
+.card h3 { font-size:18px; margin-bottom:10px; }
+.card p { color:var(--muted); font-size:14px; }
+.skills { display:flex; flex-wrap:wrap; gap:8px; margin-top:15px; }
+.skills span {
+  background:var(--card2); border:1px solid var(--border);
+  color:#cbdcf5; padding:5px 10px;
+  font-size:11px; border-radius:5px;
+}
+.project-label {
+  color:var(--cyan); font-size:11px;
+  text-transform:uppercase; font-weight:bold;
+  margin-bottom:8px;
+}
+.project .icon { font-size:27px; }
+.project a { color:var(--blue); font-size:13px; }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(11,17,32,.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
+.timeline { border-left:2px solid var(--blue); padding-left:25px; margin-left:8px; }
+.timeline-item { position:relative; margin-bottom:30px; }
+.timeline-item:before {
+  content:""; position:absolute; left:-33px; top:8px;
+  width:13px; height:13px; border-radius:50%; background:var(--cyan);
+}
+.timeline-item h3 { font-size:17px; }
+.date { color:var(--cyan); font-size:12px; margin:5px 0; }
+.timeline-item p { color:var(--muted); font-size:14px; }
 
-    nav {
-      min-height: 75px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
+.contact { text-align:center; padding:40px 25px; }
+.contact p { color:var(--muted); margin:12px 0 25px; }
+footer {
+  text-align:center; padding:25px;
+  border-top:1px solid var(--border);
+  color:var(--muted); font-size:12px;
+}
 
-    .logo {
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--blue);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 13px;
-      transition: .3s;
-    }
-
-    .nav-links a:hover {
-      color: var(--cyan);
-    }
-
-    .menu-btn {
-      display: none;
-      background: none;
-      border: 0;
-      color: white;
-      font-size: 27px;
-      cursor: pointer;
-    }
-
-    .hero {
-      padding: 100px 0 85px;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      align-items: center;
-      gap: 55px;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 7px 14px;
-      border: 1px solid rgba(56,217,208,.3);
-      background: rgba(56,217,208,.08);
-      color: var(--cyan);
-      border-radius: 30px;
-      font-size: 12px;
-      margin-bottom: 22px;
-    }
-
-    h1 {
-      font-size: clamp(35px, 5vw, 55px);
-      line-height: 1.15;
-      margin-bottom: 20px;
-    }
-
-    h1 span {
-      color: var(--blue);
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 650px;
-      margin-bottom: 25px;
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 25px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: .3s;
-    }
-
-    .btn-primary {
-      background: var(--blue);
-      color: #07111f;
-    }
-
-    .btn-secondary {
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-    }
-
-    .profile-card {
-      background: linear-gradient(145deg, var(--surface-light), var(--surface));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 25px;
-      text-align: center;
-    }
-
-    .profile-image {
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid var(--blue);
-      margin-bottom: 20px;
-      background: var(--surface-light);
-    }
-
-    .profile-card h3 {
-      margin-bottom: 5px;
-    }
-
-    .profile-card p {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    section {
-      padding: 75px 0;
-      scroll-margin-top: 75px;
-    }
-
-    .section-title {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      margin-bottom: 35px;
-      font-size: 14px;
-    }
-
-    .about-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 30px;
-      border-radius: 15px;
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 25px;
-      border-radius: 14px;
-      transition: .3s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(85,166,255,.5);
-    }
-
-    .card-icon {
-      font-size: 27px;
-      margin-bottom: 12px;
-    }
-
-    .card h3 {
-      font-size: 17px;
-      margin-bottom: 12px;
-    }
-
-    .card p {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 15px;
-    }
-
-    .skill {
-      padding: 7px 11px;
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 11px;
-      color: #c8dcf7;
-    }
-
-    .project {
-      overflow: hidden;
-    }
-
-    .project-image {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 9px;
-      margin-bottom: 18px;
-      background: var(--surface-light);
-    }
-
-    .project-type {
-      color: var(--cyan);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .project h3 {
-      margin-bottom: 10px;
-    }
-
-    .project p {
-      margin-bottom: 12px;
-    }
-
-    .timeline {
-      border-left: 2px solid var(--blue);
-      padding-left: 25px;
-      margin-left: 8px;
-    }
-
-    .timeline-item {
-      position: relative;
-      margin-bottom: 30px;
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -33px;
-      top: 7px;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--cyan);
-    }
-
-    .timeline-item h3 {
-      font-size: 17px;
-    }
-
-    .timeline-item .date {
-      color: var(--cyan);
-      font-size: 12px;
-      margin: 5px 0;
-    }
-
-    .timeline-item p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .contact-box {
-      text-align: center;
-      background: linear-gradient(145deg, #142640, #101b30);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 45px 25px;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      margin: 12px 0 22px;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    footer {
-      padding: 25px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    @media (max-width: 750px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 65px;
-      }
-
-      .profile-card {
-        max-width: 350px;
-        margin: auto;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .menu-btn {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 75px;
-        left: 0;
-        right: 0;
-        padding: 20px;
-        background: var(--surface);
-        flex-direction: column;
-        align-items: flex-start;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .section-title {
-        font-size: 25px;
-      }
-    }
-  </style>
+@media(max-width:700px) {
+  .menu { display:block; }
+  .nav-links {
+    display:none; position:absolute; top:72px;
+    left:0; width:100%; padding:20px;
+    background:var(--card); flex-direction:column;
+  }
+  .nav-links.active { display:flex; }
+  .grid { grid-template-columns:1fr; }
+  .hero { min-height:auto; padding:75px 0; }
+  .section-title { font-size:25px; }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <div class="container">
-    <nav>
-      <a href="#accueil" class="logo">Haytam.dev</a>
-
-      <button class="menu-btn" onclick="toggleMenu()" aria-label="Ouvrir le menu">☰</button>
-
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#accueil" onclick="closeMenu()">Accueil</a></li>
-        <li><a href="#apropos" onclick="closeMenu()">À propos</a></li>
-        <li><a href="#competences" onclick="closeMenu()">Compétences</a></li>
-        <li><a href="#projets" onclick="closeMenu()">Projets</a></li>
-        <li><a href="#experience" onclick="closeMenu()">Expériences</a></li>
-        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
+<div class="container">
+<nav>
+  <a class="logo" href="#accueil">Haytam.dev</a>
+  <button class="menu" onclick="toggleMenu()" aria-label="Menu">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#experience">Expériences</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+</div>
 </header>
 
 <main>
 
-  <!-- ACCUEIL -->
-  <div class="container">
-    <section class="hero" id="accueil">
-
-      <div>
-        <span class="tag">À la recherche d'un stage PFE – Fevrier 2027</span>
-
-        <h1>Bonjour, je suis <span>Haytam El Attar</span></h1>
-
-        <p>
-          Étudiant en Master Ingénierie des Réseaux Informatiques et
-          Systèmes Télécoms Intelligents à la FST de Settat.
-          Je m'intéresse aux télécommunications, aux réseaux,
-          au Cloud Computing et aux technologies DevOps.
-        </p>
-
-        <div class="buttons">
-          <a href="#projets" class="btn btn-primary">Découvrir mes projets</a>
-          <a href="CV-Haytam-ElAttar.pdf" target="_blank" class="btn btn-secondary">
-            Télécharger mon CV
-          </a>
-        </div>
-      </div>
-
-      <div class="profile-card">
-        <img src="images/profile.jpg" alt="Photo de Haytam El Attar" class="profile-image">
-        <h3>Haytam El Attar</h3>
-        <p>Master – Télécommunications & Systèmes</p>
-        <p>FST de Settat | Maroc</p>
-      </div>
-
-    </section>
+<div class="container">
+<section class="hero" id="accueil">
+<div class="hero-content">
+  <div class="tag">Recherche de stage PFE – Janvier 2027</div>
+  <h1>Haytam <span>El Attar</span></h1>
+  <p>
+    Étudiant en Master Ingénierie des Réseaux Informatiques et
+    Systèmes Télécoms Intelligents à la FST de Settat.
+    Passionné par les télécommunications, les réseaux,
+    le Cloud Computing et les technologies DevOps.
+  </p>
+  <div class="actions">
+    <a href="#projets" class="btn primary">Découvrir mes projets</a>
+    <a href="https://www.linkedin.com/in/haytam-elattar-99781b"
+       target="_blank" rel="noopener" class="btn secondary">LinkedIn</a>
+    <a href="mailto:haytameelattar@gmail.com" class="btn secondary">Me contacter</a>
   </div>
+</div>
+</section>
+</div>
 
-  <!-- A PROPOS -->
-  <section id="apropos">
-    <div class="container">
-      <h2 class="section-title">À propos de moi</h2>
-      <p class="section-subtitle">Mon parcours et mes objectifs professionnels</p>
+<section id="apropos">
+<div class="container">
+<h2 class="section-title">À propos de moi</h2>
+<p class="section-desc">Mon parcours et mes objectifs</p>
+<div class="about">
+  Je suis étudiant en Master Ingénierie des Réseaux Informatiques et
+  Systèmes Télécoms Intelligents à la Faculté des Sciences et Techniques
+  de Settat.
 
-      <div class="about-box">
-        Je suis étudiant en Master Ingénierie des Réseaux Informatiques et
-        Systèmes Télécoms Intelligents à la Faculté des Sciences et Techniques
-        de Settat.
+  <br><br>
 
-        <br><br>
+  Mon parcours m'a permis de développer des compétences en réseaux
+  informatiques, télécommunications, planification radio 4G,
+  virtualisation, Cloud et automatisation.
 
-        Mon parcours académique et mes projets m'ont permis de développer
-        des compétences en réseaux informatiques, planification radio 4G,
-        télécommunications, automatisation et infrastructures Cloud.
+  <br><br>
 
-        <br><br>
+  Je recherche un stage PFE à partir de janvier 2027 pour participer
+  à des projets techniques et approfondir mes compétences dans ces domaines.
+</div>
+</div>
+</section>
 
-        Je souhaite intégrer une entreprise dans le cadre d'un stage PFE
-        afin de contribuer à des projets techniques et développer mes
-        compétences professionnelles dans les domaines des télécommunications,
-        des réseaux, du Cloud et du DevOps.
-      </div>
-    </div>
-  </section>
+<section id="competences">
+<div class="container">
+<h2 class="section-title">Compétences techniques</h2>
+<p class="section-desc">Mes domaines de compétence et outils techniques</p>
 
-  <!-- COMPETENCES -->
-  <section id="competences">
-    <div class="container">
-      <h2 class="section-title">Compétences techniques</h2>
-      <p class="section-subtitle">Technologies et outils que j'ai étudiés et pratiqués</p>
+<div class="grid">
 
-      <div class="grid">
+<div class="card">
+<div class="icon">📡</div>
+<h3>Télécommunications & Réseaux</h3>
+<p>Réseaux mobiles, planification radio et infrastructures télécoms.</p>
+<div class="skills">
+<span>4G LTE</span><span>Atoll</span><span>Planification radio</span>
+<span>FTTH</span><span>TCP/IP</span><span>IPv4 / IPv6</span>
+<span>VLAN</span><span>OSPF</span><span>Wireshark</span>
+</div>
+</div>
 
-        <div class="card">
-          <div class="card-icon">📡</div>
-          <h3>Télécommunications & Réseaux</h3>
-          <p>Réseaux mobiles, planification radio et infrastructures télécoms.</p>
-          <div class="skills">
-            <span class="skill">4G LTE</span>
-            <span class="skill">Atoll</span>
-            <span class="skill">Planification radio</span>
-            <span class="skill">FTTH</span>
-            <span class="skill">TCP/IP</span>
-            <span class="skill">IPv4 / IPv6</span>
-            <span class="skill">VLAN</span>
-            <span class="skill">OSPF</span>
-            <span class="skill">Wireshark</span>
-          </div>
-        </div>
+<div class="card">
+<div class="icon">☁️</div>
+<h3>Cloud & Virtualisation</h3>
+<p>Environnements Cloud et gestion des infrastructures virtuelles.</p>
+<div class="skills">
+<span>IBM Cloud</span><span>Microsoft Azure</span>
+<span>VirtualBox</span><span>VMware</span><span>Cloud Computing</span>
+</div>
+</div>
 
-        <div class="card">
-          <div class="card-icon">☁️</div>
-          <h3>Cloud & Virtualisation</h3>
-          <p>Environnements Cloud, machines virtuelles et infrastructures.</p>
-          <div class="skills">
-            <span class="skill">IBM Cloud</span>
-            <span class="skill">Microsoft Azure</span>
-            <span class="skill">VirtualBox</span>
-            <span class="skill">VMware</span>
-            <span class="skill">Cloud Computing</span>
-          </div>
-        </div>
+<div class="card">
+<div class="icon">⚙️</div>
+<h3>DevOps & Automatisation</h3>
+<p>Conteneurisation, automatisation et intégration continue.</p>
+<div class="skills">
+<span>Docker</span><span>Kubernetes</span><span>Git</span>
+<span>GitHub</span><span>CI/CD</span><span>Terraform</span>
+<span>FastAPI</span><span>Python</span>
+</div>
+</div>
 
-        <div class="card">
-          <div class="card-icon">⚙️</div>
-          <h3>DevOps & Automatisation</h3>
-          <p>Conteneurisation, automatisation et gestion de versions.</p>
-          <div class="skills">
-            <span class="skill">Docker</span>
-            <span class="skill">Kubernetes</span>
-            <span class="skill">Git</span>
-            <span class="skill">GitHub</span>
-            <span class="skill">CI/CD</span>
-            <span class="skill">Terraform</span>
-            <span class="skill">FastAPI</span>
-            <span class="skill">Python</span>
-          </div>
-        </div>
+<div class="card">
+<div class="icon">📊</div>
+<h3>Systèmes & Supervision</h3>
+<p>Administration systèmes, monitoring et observabilité.</p>
+<div class="skills">
+<span>Linux</span><span>Windows Server</span>
+<span>Prometheus</span><span>Grafana</span>
+<span>Monitoring</span><span>SLA / SLO</span>
+</div>
+</div>
 
-        <div class="card">
-          <div class="card-icon">📊</div>
-          <h3>Systèmes & Supervision</h3>
-          <p>Administration systèmes, monitoring et observabilité.</p>
-          <div class="skills">
-            <span class="skill">Linux</span>
-            <span class="skill">Windows Server</span>
-            <span class="skill">Prometheus</span>
-            <span class="skill">Grafana</span>
-            <span class="skill">Supervision</span>
-            <span class="skill">SLA / SLO</span>
-          </div>
-        </div>
+</div>
+</div>
+</section>
 
-      </div>
-    </div>
-  </section>
+<section id="projets">
+<div class="container">
+<h2 class="section-title">Projets techniques</h2>
+<p class="section-desc">Réalisations académiques et pratiques</p>
 
-  <!-- PROJETS -->
-  <section id="projets">
-    <div class="container">
-      <h2 class="section-title">Projets académiques & techniques</h2>
-      <p class="section-subtitle">Quelques réalisations et travaux techniques</p>
+<div class="grid">
 
-      <div class="grid">
+<div class="card project">
+<div class="icon">📶</div>
+<div class="project-label">Télécommunications</div>
+<h3>Planification radio 4G avec Atoll</h3>
+<p>
+Étude et conception d'un réseau mobile 4G LTE à l'aide du logiciel
+Atoll. Travail sur la planification des sites radio, l'analyse
+de la couverture et l'évaluation des performances du réseau.
+</p>
+<div class="skills">
+<span>Atoll</span><span>4G LTE</span>
+<span>Couverture radio</span><span>Planification</span>
+</div>
+</div>
 
-        <div class="card project">
-          <img src="images/atoll-4g.png" alt="Projet de planification radio 4G sur Atoll" class="project-image">
-          <div class="project-type">Télécommunications</div>
-          <h3>Planification radio 4G avec Atoll</h3>
-          <p>
-            Étude et conception d'un réseau mobile 4G LTE à l'aide du logiciel
-            Atoll. Travail sur la planification des sites radio, la couverture
-            et l'analyse des performances du réseau.
-          </p>
-          <div class="skills">
-            <span class="skill">Atoll</span>
-            <span class="skill">4G LTE</span>
-            <span class="skill">Couverture radio</span>
-            <span class="skill">Planification</span>
-          </div>
-        </div>
+<div class="card project">
+<div class="icon">📈</div>
+<div class="project-label">Cloud & Observabilité</div>
+<h3>Supervision avec Prometheus & Grafana</h3>
+<p>
+Mise en place d'une plateforme de supervision d'une application.
+Collecte des métriques, visualisation des indicateurs,
+définition des SLO et suivi de l'Error Budget.
+</p>
+<div class="skills">
+<span>Prometheus</span><span>Grafana</span>
+<span>Docker Compose</span><span>SLO / SLA</span>
+</div>
+</div>
 
-        <div class="card project">
-          <img src="images/prometheus-grafana.png" alt="Projet de supervision Prometheus et Grafana" class="project-image">
-          <div class="project-type">Cloud & Observabilité</div>
-          <h3>Supervision avec Prometheus & Grafana</h3>
-          <p>
-            Mise en place d'une plateforme de supervision d'une application
-            avec Prometheus et Grafana. Travail sur les métriques,
-            les indicateurs SLI, les objectifs SLO et l'Error Budget.
-          </p>
-          <div class="skills">
-            <span class="skill">Prometheus</span>
-            <span class="skill">Grafana</span>
-            <span class="skill">Docker Compose</span>
-            <span class="skill">SLO / SLA</span>
-          </div>
-        </div>
+<div class="card project">
+<div class="icon">🤖</div>
+<div class="project-label">Cloud & Automatisation</div>
+<h3>Automatisation avec IBM watsonx Orchestrate</h3>
+<p>
+Développement d'un agent d'automatisation et intégration
+d'API avec FastAPI et OpenAPI dans un environnement
+de test IBM Cloud.
+</p>
+<div class="skills">
+<span>IBM Cloud</span><span>watsonx Orchestrate</span>
+<span>FastAPI</span><span>OpenAPI</span>
+</div>
+</div>
 
-        <div class="card project">
-          <img src="images/cloud-automation.png" alt="Projet d'automatisation Cloud" class="project-image">
-          <div class="project-type">Cloud & Automatisation</div>
-          <h3>Automatisation avec IBM watsonx Orchestrate</h3>
-          <p>
-            Développement d'un agent d'automatisation et intégration
-            d'API avec FastAPI et OpenAPI dans un environnement
-            de test IBM Cloud.
-          </p>
-          <div class="skills">
-            <span class="skill">IBM Cloud</span>
-            <span class="skill">watsonx Orchestrate</span>
-            <span class="skill">FastAPI</span>
-            <span class="skill">OpenAPI</span>
-          </div>
-        </div>
+<div class="card project">
+<div class="icon">📡</div>
+<div class="project-label">Télécommunications numériques</div>
+<h3>Analyse et simulation d'un émetteur DAB</h3>
+<p>
+Étude et simulation d'une chaîne de transmission radio numérique
+DAB avec Python et analyse des principales étapes du traitement
+du signal et de la transmission.
+</p>
+<div class="skills">
+<span>Python</span><span>DAB</span><span>OFDM</span><span>QPSK</span>
+</div>
+</div>
 
-        <div class="card project">
-          <img src="images/dab-project.png" alt="Projet de simulation DAB" class="project-image">
-          <div class="project-type">Télécommunications numériques</div>
-          <h3>Analyse et simulation d'un émetteur DAB</h3>
-          <p>
-            Étude et simulation d'une chaîne de transmission radio numérique
-            DAB à l'aide de Python, avec analyse des principales étapes
-            du traitement du signal et de la transmission.
-          </p>
-          <div class="skills">
-            <span class="skill">Python</span>
-            <span class="skill">DAB</span>
-            <span class="skill">OFDM</span>
-            <span class="skill">QPSK</span>
-          </div>
-        </div>
+</div>
+</div>
+</section>
 
-      </div>
-    </div>
-  </section>
+<section id="experience">
+<div class="container">
+<h2 class="section-title">Expériences professionnelles</h2>
+<p class="section-desc">Stages et expériences pratiques</p>
 
-  <!-- EXPERIENCES -->
-  <section id="experience">
-    <div class="container">
-      <h2 class="section-title">Expériences professionnelles</h2>
-      <p class="section-subtitle">Mes expériences et stages</p>
+<div class="timeline">
 
-      <div class="timeline">
+<div class="timeline-item">
+<h3>Stagiaire – Automatisation Cloud & Intelligence Artificielle</h3>
+<div class="date">Juillet 2026 – Septembre 2026 | Power Maroc</div>
+<p>
+Travail sur un agent d'automatisation avec IBM watsonx Orchestrate,
+intégration d'API avec FastAPI et OpenAPI et tests dans un environnement IBM Cloud.
+</p>
+</div>
 
-        <div class="timeline-item">
-          <h3>Stagiaire – Automatisation Cloud & Intelligence Artificielle</h3>
-          <div class="date">Juillet 2026 – Septembre 2026 | Power Maroc</div>
-          <p>
-            Travail sur un agent d'automatisation avec IBM watsonx Orchestrate,
-            intégration d'API avec FastAPI et OpenAPI et tests dans
-            un environnement IBM Cloud.
-          </p>
-        </div>
+<div class="timeline-item">
+<h3>Stagiaire en Télécommunications</h3>
+<div class="date">Avril 2025 – Juin 2025 | SNRT</div>
+<p>
+Analyse et simulation d'un émetteur DAB avec Python et étude
+d'une chaîne de transmission radio numérique.
+</p>
+</div>
 
-        <div class="timeline-item">
-          <h3>Stagiaire en Télécommunications</h3>
-          <div class="date">Avril 2025 – Juin 2025 | SNRT</div>
-          <p>
-            Analyse et simulation d'un émetteur DAB dans le cadre
-            d'un projet de fin d'études, avec utilisation de Python
-            et étude d'une chaîne de transmission numérique.
-          </p>
-        </div>
+</div>
+</div>
+</section>
 
-      </div>
-    </div>
-  </section>
+<section id="formation">
+<div class="container">
+<h2 class="section-title">Formation</h2>
+<p class="section-desc">Parcours académique</p>
 
-  <!-- FORMATION -->
-  <section id="formation">
-    <div class="container">
-      <h2 class="section-title">Formation</h2>
+<div class="grid">
+<div class="card">
+<div class="icon">🎓</div>
+<h3>Master Ingénierie des Réseaux Informatiques et Systèmes Télécoms Intelligents</h3>
+<p>Faculté des Sciences et Techniques de Settat</p>
+<p class="date">En cours</p>
+</div>
 
-      <div class="card">
-        <h3>Master Ingénierie des Réseaux Informatiques et Systèmes Télécoms Intelligents</h3>
-        <p>Faculté des Sciences et Techniques de Settat</p>
-        <div class="date">En cours</div>
-      </div>
+<div class="card">
+<div class="icon">🎓</div>
+<h3>Licence Sciences et Techniques – Génie des Télécommunications</h3>
+<p>Faculté des Sciences et Techniques de Mohammedia</p>
+</div>
+</div>
+</div>
+</section>
 
-      <br>
-
-      <div class="card">
-        <h3>Licence Sciences et Techniques – Génie des Télécommunications</h3>
-        <p>Faculté des Sciences et Techniques de Mohammedia</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <div class="contact-box">
-        <h2 class="section-title">Me contacter</h2>
-        <p>
-          Je suis à la recherche d'un stage PFE à partir de Fevrier 2027
-          dans les domaines des télécommunications, des réseaux,
-          du Cloud et du DevOps.
-        </p>
-
-        <div class="contact-links">
-          <a href="mailto:haytameelattar@gmail.com" class="btn btn-primary">
-            Envoyer un email
-          </a>
-
-          <a href="https://www.linkedin.com/in/haytam-elattar-99781b"
-             target="_blank" rel="noopener noreferrer"
-             class="btn btn-secondary">
-            LinkedIn
-          </a>
-
-          <a href="CV-Haytam-ElAttar.pdf"
-             target="_blank"
-             class="btn btn-secondary">
-            Mon CV
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="contact">
+<div class="container">
+<div class="contact">
+<h2 class="section-title">Travaillons ensemble</h2>
+<p>
+Disponible pour un stage PFE à partir de janvier 2027
+dans les domaines des télécommunications, des réseaux,
+du Cloud et du DevOps.
+</p>
+<div class="actions" style="justify-content:center">
+<a href="mailto:haytameelattar@gmail.com" class="btn primary">✉ Envoyer un email</a>
+<a href="https://www.linkedin.com/in/haytam-elattar-99781b"
+target="_blank" rel="noopener" class="btn secondary">LinkedIn</a>
+</div>
+</div>
+</div>
+</section>
 
 </main>
 
 <footer>
-  © <span id="year"></span> Haytam El Attar – Portfolio personnel
+© <span id="year"></span> Haytam El Attar – Portfolio personnel
 </footer>
 
 <script>
-  function toggleMenu() {
-    document.getElementById("navLinks").classList.toggle("active");
-  }
-
-  function closeMenu() {
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
     document.getElementById("navLinks").classList.remove("active");
-  }
-
-  document.getElementById("year").textContent = new Date().getFullYear();
+  });
+});
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
